@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Simple Daily Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #15803d;
+      --good-soft: #f0fdf4;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --code-bg: #f1f5f9;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Top Nav */
+    header {
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      transition: 0.15s;
+    }
+    .quick-nav a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 16px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tip-banner {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+
+    /* Checklist */
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .checklist label:hover { background: var(--bg); }
+    .checklist input { margin-top: 4px; accent-color: var(--accent); }
+    .done { text-decoration: line-through; color: var(--muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 500px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Compare */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .box.bad {
+      background: var(--bad-soft);
+      border: 1px solid #fecaca;
+    }
+    .box.good {
+      background: var(--good-soft);
+      border: 1px solid #bbf7d0;
+    }
+    .box-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .box.bad .box-title { color: var(--bad); }
+    .box.good .box-title { color: var(--good); }
+
+    /* Prompt templates */
+    .tpl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Pacing */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .controls select, .controls input {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .bar-bg {
+      height: 10px;
+      background: var(--code-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    @media (max-width: 640px) {
+      .compare { grid-template-columns: 1fr; }
+      .container { padding: 18px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Antigravity Daily Guide</h1>
+      <p class="subtitle">Simple habits to save your weekly quota on <strong>Google AI Pro Trial</strong> (<code>Gemini 4 Helium</code> &amp; <code>Hydrogen</code>).</p>
+      <nav class="quick-nav">
+        <a href="#rules">3 Golden Rules</a>
+        <a href="#checklist">Daily Checklist</a>
+        <a href="#models">Model &amp; Thinking</a>
+        <a href="#examples">Examples</a>
+        <a href="#templates">Templates</a>
+        <a href="#pacing">Weekly Pacing</a>
+        <a href="#commands">Slash Commands</a>
+      </nav>
+    </header>
+
+    <div class="tip-banner">
+      <strong>Why quota runs out fast:</strong> <code>Gemini 4 Helium</code> defaults to <strong>High</strong> thinking, and every message re-sends the whole chat history. Lowering thinking to <strong>Low</strong> and keeping chats short saves most of your weekly limit.
+    </div>
+
+    <!-- 1. 3 Golden Rules -->
+    <section id="rules">
+      <h2>1. The 3 Golden Rules</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1) Use Helium (Low) by Default</h3>
+          <p>Helium is newer and uses fewer tokens than Hydrogen. Keep thinking on <code>Low</code> or <code>Minimal</code> for daily coding, and only use <code>High</code> for hard bugs.</p>
+        </div>
+        <div class="card">
+          <h3>2) One Task = One Fresh Chat</h3>
+          <p>Long threads multiply token burn on every reply. Start a <strong>New Conversation</strong> for each task, or type <code>/compact</code> every 10–15 turns.</p>
+        </div>
+        <div class="card">
+          <h3>3) Point Directly with <code>@</code></h3>
+          <p>Attach exact files (<code>@src/auth.ts</code>) and paste the error. Don't make the agent search 20 files to guess where the code lives.</p>
+        </div>
+        <div class="card">
+          <h3>4) Batch Your Requests</h3>
+          <p>Ask for code + edge cases + a specific test file in one clear prompt instead of 5 small back-and-forth messages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Daily Checklist -->
+    <section id="checklist">
+      <h2>2. Daily Checklist</h2>
+      <div class="card">
+        <div class="tpl-head">
+          <span style="font-size:13px; color:var(--muted);">Tap to check off each morning:</span>
+          <button class="btn" onclick="resetChecks()">Reset</button>
+        </div>
+        <div class="checklist" id="checklistBox">
+          <label><input type="checkbox" data-id="1" /><span>Set model to <code>Gemini 4 Helium (Low)</code> before coding.</span></label>
+          <label><input type="checkbox" data-id="2" /><span>Start a fresh chat for each new feature or bug.</span></label>
+          <label><input type="checkbox" data-id="3" /><span>Use <code>@file</code> mentions + paste exact error lines.</span></label>
+          <label><input type="checkbox" data-id="4" /><span>Run <code>/compact</code> if a chat gets longer than 10–15 turns.</span></label>
+          <label><input type="checkbox" data-id="5" /><span>Check <strong>Settings &gt; Models &amp; Usage</strong> (aim for ~15–20% per workday).</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Model & Thinking -->
+    <section id="models">
+      <h2>3. When to Use Each Thinking Level</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Best For</th>
+              <th>Quota Burn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Helium • Minimal</code></td>
+              <td>Regex, types, JSON formatting, quick explanations</td>
+              <td>Lowest</td>
+            </tr>
+            <tr>
+              <td><code>Helium • Low</code> <em>(Default)</em></td>
+              <td>Daily coding: APIs, UI components, unit tests, normal bugs</td>
+              <td>Low</td>
+            </tr>
+            <tr>
+              <td><code>Helium • Medium</code></td>
+              <td>Multi-file features, clean refactors</td>
+              <td>Medium</td>
+            </tr>
+            <tr>
+              <td><code>Helium • High / Extra</code></td>
+              <td>Hard async/state bugs, architecture (switch back to Low after)</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td><code>Hydrogen • Low / Med</code></td>
+              <td>Backup option (shares the same weekly pool as Helium)</td>
+              <td>Low–Med</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Examples -->
+    <section id="examples">
+      <h2>4. Real Examples: What to Avoid vs. What to Do</h2>
+
+      <div class="card">
+        <h3>Fixing a Bug</h3>
+        <div class="compare">
+          <div class="box bad">
+            <span class="box-title">Burns Quota</span>
+            "Login fails when token expires. Find the bug and fix everything."
+          </div>
+          <div class="box good">
+            <span class="box-title">Saves Quota</span>
+            "In <code>@src/auth.ts</code>, <code>refreshToken()</code> returns 401 on expired JWT. Fix it and run only <code>tests/auth.test.ts</code>."
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Adding a Feature</h3>
+        <div class="compare">
+          <div class="box bad">
+            <span class="box-title">Burns Quota (4 Turns)</span>
+            Turn 1: "Add profile API"<br>
+            Turn 2: "Add validation"<br>
+            Turn 3: "Handle 404"<br>
+            Turn 4: "Add tests"
+          </div>
+          <div class="box good">
+            <span class="box-title">Saves Quota (1–2 Turns)</span>
+            "<code>/plan</code> Add PATCH <code>/api/users/:id</code> in <code>@src/routes/users.ts</code> with Zod validation, 404 handling, and unit tests in <code>@tests/users.test.ts</code>."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Copy-Paste Templates -->
+    <section id="templates">
+      <h2>5. Copy-Paste Prompt Templates</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tpl-head">
+            <strong>Bug Fix</strong>
+            <button class="btn" onclick="copyText('t1', this)">Copy</button>
+          </div>
+          <pre id="t1">Fix [bug] in @[file].
+Error:
+[paste 5-10 lines]
+Run only [single test file].</pre>
+        </div>
+
+        <div class="card">
+          <div class="tpl-head">
+            <strong>New Feature</strong>
+            <button class="btn" onclick="copyText('t2', this)">Copy</button>
+          </div>
+          <pre id="t2">/plan Build [feature] in @[file1] and @[file2].
+Include: [edge cases] + tests in @[test-file].</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Weekly Pacing -->
+    <section id="pacing">
+      <h2>6. Weekly Quota Pacing Check</h2>
+      <div class="card">
+        <div class="controls">
+          <label>Workdays:
+            <select id="daysTotal" onchange="calcPace()">
+              <option value="5" selected>5 days</option>
+              <option value="6">6 days</option>
+              <option value="7">7 days</option>
+            </select>
+          </label>
+          <label>Today:
+            <select id="dayNow" onchange="calcPace()">
+              <option value="1">Day 1</option>
+              <option value="2">Day 2</option>
+              <option value="3" selected>Day 3</option>
+              <option value="4">Day 4</option>
+              <option value="5">Day 5</option>
+              <option value="6">Day 6</option>
+              <option value="7">Day 7</option>
+            </select>
+          </label>
+          <label>Remaining (%):
+            <input id="pctLeft" type="number" min="0" max="100" value="55" oninput="calcPace()" style="width:72px;" />
+          </label>
+        </div>
+        <div class="bar-bg"><div id="paceBar" class="bar-fill" style="width:55%;"></div></div>
+        <div id="paceText" style="font-size:14px; color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- 7. Slash Commands -->
+    <section id="commands">
+      <h2>7. Essential Slash Commands</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Purpose</th>
+              <th>Quota Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/compact</code></td><td>Summarizes long chat history</td><td>Saves quota</td></tr>
+            <tr><td><code>/plan</code></td><td>Agrees on steps before editing</td><td>Saves quota</td></tr>
+            <tr><td><code>/btw</code></td><td>Quick side question without bloating chat</td><td>Saves quota</td></tr>
+            <tr><td><code>/learn</code></td><td>Saves project build/test rules for future chats</td><td>Saves quota</td></tr>
+            <tr><td><code>/boost</code> / <code>/swarm</code></td><td>Runs multiple parallel agents</td><td>High burn (avoid daily)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const box = document.getElementById('checklistBox');
+    function initChecks() {
+      const saved = JSON.parse(localStorage.getItem('agy_simple_checks') || '{}');
+      box.querySelectorAll('input').forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        cb.nextElementSibling.classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.id] = cb.checked;
+          localStorage.setItem('agy_simple_checks', JSON.stringify(saved));
+          cb.nextElementSibling.classList.toggle('done', cb.checked);
+        });
+      });
+    }
+    function resetChecks() {
+      localStorage.removeItem('agy_simple_checks');
+      box.querySelectorAll('input').forEach(cb => {
+        cb.checked = false;
+        cb.nextElementSibling.classList.remove('done');
+      });
+    }
+
+    function calcPace() {
+      const total = Number(document.getElementById('daysTotal').value);
+      const now = Number(document.getElementById('dayNow').value);
+      const left = Math.max(0, Math.min(100, Number(document.getElementById('pctLeft').value) || 0));
+      const daysLeft = Math.max(1, total - now + 1);
+      const perDay = (left / daysLeft).toFixed(1);
+
+      const bar = document.getElementById('paceBar');
+      bar.style.width = left + '%';
+      bar.style.background = left < 25 ? '#dc2626' : '#2563eb';
+
+      document.getElementById('paceText').innerHTML =
+        `You have <strong>${perDay}% per day</strong> across <strong>${daysLeft}</strong> remaining workday(s). ` +
+        (Number(perDay) < 15
+          ? 'Use <code>Helium (Low/Minimal)</code>, short threads, and <code>@</code> mentions.'
+          : 'Healthy pace—keep <code>Helium (Low)</code> as your daily default.');
+    }
+
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied';
+        setTimeout(() => { btn.innerText = old; }, 1200);
+      });
+    }
+
+    initChecks();
+    calcPace();
+  </script>
+</body>
+</html>
